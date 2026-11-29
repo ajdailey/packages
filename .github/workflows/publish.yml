@@ -1,0 +1,130 @@
+name: Publish
+
+# An app repository's release-published job sends repository_dispatch
+# (event type publish-packages); workflow_dispatch takes the same inputs plus
+# the clear operation.
+on:
+  repository_dispatch:
+    types: [publish-packages]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: GitHub repository listed in apps.txt, as owner/name
+        required: true
+      tag:
+        description: Release tag, for example v0.2.0-rc1 (unused by clear)
+        required: false
+      channel:
+        description: Channel
+        type: choice
+        options: [testing, stable]
+      operation:
+        description: publish adds the release; clear removes every package of the app from the channel
+        type: choice
+        options: [publish, clear]
+
+permissions:
+  contents: read
+
+# One update of gh-pages at a time, for every app.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+env:
+  APP: ${{ github.event.client_payload.app || inputs.app }}
+  TAG: ${{ github.event.client_payload.tag || inputs.tag || 'none' }}
+  CHANNEL: ${{ github.event.client_payload.channel || inputs.channel }}
+  OPERATION: ${{ inputs.operation || 'publish' }}
+  # Debian 13, multi-architecture index.
+  TOOLS_IMAGE: debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      skipped: ${{ steps.update.outputs.skipped }}
+      package: ${{ steps.update.outputs.package }}
+      deb_version: ${{ steps.update.outputs.deb_version }}
+      rpm_version: ${{ steps.update.outputs.rpm_version }}
+      in_release: ${{ steps.update.outputs.in_release }}
+      repomd: ${{ steps.update.outputs.repomd }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Repository files match the key
+        run: |
+          scripts/repo-files.sh
+          git diff --exit-code
+      - name: Current gh-pages
+        run: |
+          if git ls-remote --exit-code "https://github.com/$GITHUB_REPOSITORY" gh-pages > /dev/null; then
+            git clone --quiet --depth 1 --branch gh-pages "https://github.com/$GITHUB_REPOSITORY" site
+            rm -rf site/.git
+          else
+            mkdir site
+          fi
+      - name: Update and sign
+        id: update
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w \
+            -e APP -e TAG -e CHANNEL -e OPERATION -e GPG_PRIVATE_KEY -e GH_TOKEN -e OUT=/w/out \
+            "$TOOLS_IMAGE" sh -c 'scripts/tools.sh > /dev/null && scripts/update-site.sh; status=$?; chown -R '"$(id -u):$(id -g)"' site out; exit $status'
+          cat out
+          cat out >> "$GITHUB_OUTPUT"
+      # One orphan commit, force-pushed, so the branch holds no history and
+      # the repository stays the size of the tree.
+      - name: Push gh-pages
+        if: steps.update.outputs.skipped != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          git init --quiet --initial-branch gh-pages
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit --quiet -m "$OPERATION $APP $TAG to $CHANNEL"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            push --force "https://github.com/$GITHUB_REPOSITORY" gh-pages
+
+  # The README one-liner on each distribution and architecture, once Pages
+  # serves this run's indexes.
+  install:
+    needs: publish
+    if: needs.publish.outputs.skipped != 'true' && needs.publish.outputs.deb_version != ''
+    name: install ${{ matrix.distro }} ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        distro: [debian, ubuntu, fedora]
+        include:
+          - distro: debian
+            image: debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+          - distro: ubuntu
+            image: ubuntu@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+          - distro: fedora
+            image: fedora@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e
+    env:
+      PACKAGE: ${{ needs.publish.outputs.package }}
+      VERSION: ${{ matrix.distro == 'fedora' && needs.publish.outputs.rpm_version || needs.publish.outputs.deb_version }}
+      IN_RELEASE: ${{ needs.publish.outputs.in_release }}
+      REPOMD: ${{ needs.publish.outputs.repomd }}
+      IMAGE: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wait for Pages
+        run: scripts/wait-pages.sh
+      - name: Install and remove
+        run: docker run --rm -v "$PWD/scripts:/s:ro" -e CHANNEL -e PACKAGE -e VERSION "$IMAGE" sh /s/check-install.sh

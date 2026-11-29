@@ -1,0 +1,15 @@
+[ajdailey]
+name=ajdailey packages (stable)
+baseurl=https://ajdailey.github.io/packages/rpm/stable
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://ajdailey.github.io/packages/ajdailey-packages.asc
+
+[ajdailey-testing]
+name=ajdailey packages (testing)
+baseurl=https://ajdailey.github.io/packages/rpm/testing
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://ajdailey.github.io/packages/ajdailey-packages.asc

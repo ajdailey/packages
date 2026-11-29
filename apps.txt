@@ -1,0 +1,8 @@
+# The apps this repository publishes, one per line:
+#   <GitHub repository> <package name>
+# Each GitHub Release must carry .deb and .rpm files whose package name is
+# <package name>, for amd64 and arm64 (x86_64 and aarch64), and a SHA256SUMS
+# that lists them.
+ajdailey/qlogg qlogg
+ajdailey/qcaret qcaret
+ajdailey/qconvoy qconvoy
