@@ -25,7 +25,7 @@ else
   rpm -q "$PACKAGE" | grep -qxF "$PACKAGE-$VERSION.$(rpm -E %_arch)"
   rpm -V "$PACKAGE"
   # dnf installed it under gpgcheck=1 with the repository key.
-  rpm -qa 'gpg-pubkey*' --qf '%{VERSION}\n' | grep -qi '039f600a$'
+  rpm -qa 'gpg-pubkey*' --qf '%{VERSION}\n' | grep -qi '786877d9$'
   dnf remove -y -q "$PACKAGE"
   if rpm -q "$PACKAGE"; then exit 1; fi
 fi
