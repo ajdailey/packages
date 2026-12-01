@@ -1,14 +1,13 @@
 #!/bin/sh
 # Writes ajdailey.sources, ajdailey-testing.sources, ajdailey.repo and
-# ajdailey-testing.repo from ajdailey-packages.asc. Run from the repository
+# ajdailey-testing.repo. The .sources files name the key file
+# /etc/apt/keyrings/ajdailey-packages.asc rather than embedding the key, which
+# apt before 2.3.10 (Ubuntu 20.04, Debian 11) rejects. Run from the repository
 # root; the publish workflow runs it and fails when the result differs from
 # the committed files.
 set -eu
 
 url=https://ajdailey.github.io/packages
-
-# deb822 needs each key line indented and each empty line as " .".
-key=$(sed -e 's/^$/./' -e 's/^/ /' ajdailey-packages.asc)
 
 sources() {
   cat <<EOF
@@ -16,8 +15,7 @@ Types: deb
 URIs: $url/deb
 Suites: $1
 Components: main
-Signed-By:
-$key
+Signed-By: /etc/apt/keyrings/ajdailey-packages.asc
 EOF
 }
 sources stable > ajdailey.sources

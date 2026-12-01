@@ -7,10 +7,13 @@ the repository files.
 
 ## Installing
 
-Debian and Ubuntu:
+Debian and Ubuntu, apt 2.0 or later (Ubuntu 20.04, Debian 11):
 
 ```sh
-sudo curl -fsSLo /etc/apt/sources.list.d/ajdailey.sources https://ajdailey.github.io/packages/ajdailey.sources && sudo apt update && sudo apt install <package>
+sudo mkdir -p /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/ajdailey-packages.asc https://ajdailey.github.io/packages/ajdailey-packages.asc
+sudo curl -fsSLo /etc/apt/sources.list.d/ajdailey.sources https://ajdailey.github.io/packages/ajdailey.sources
+sudo apt update && sudo apt install <package>
 ```
 
 Fedora and RHEL:
@@ -25,17 +28,17 @@ The testing files enable both channels, so the package manager installs the
 newest of the final releases and the release candidates. Repeat the stable
 command to return to final releases only.
 
-Removal: remove the package, then the file:
-`sudo rm /etc/apt/sources.list.d/ajdailey.sources` or
+Removal: remove the package, then the files:
+`sudo rm /etc/apt/sources.list.d/ajdailey.sources /etc/apt/keyrings/ajdailey-packages.asc` or
 `sudo rm /etc/yum.repos.d/ajdailey.repo`.
 
 ## Layout
 
 | Path on Pages | Holds |
 |---|---|
-| `ajdailey.sources`, `ajdailey-testing.sources` | deb822 sources, the signing key embedded in `Signed-By`; testing lists `Suites: stable testing` |
+| `ajdailey.sources`, `ajdailey-testing.sources` | deb822 sources whose `Signed-By` names `/etc/apt/keyrings/ajdailey-packages.asc`; testing lists `Suites: stable testing` |
 | `ajdailey.repo`, `ajdailey-testing.repo` | dnf repositories with `gpgcheck=1` and `repo_gpgcheck=1`; testing adds `[ajdailey-testing]` |
-| `ajdailey-packages.asc` | The public signing key, the `gpgkey` of the `.repo` files |
+| `ajdailey-packages.asc` | The public signing key: the apt keyring file and the `gpgkey` of the `.repo` files |
 | `deb/dists/{stable,testing}/` | `Release`, `InRelease`, `Release.gpg`, and `main/binary-{amd64,arm64}/Packages` and `Packages.gz` |
 | `deb/pool/<channel>/<package>/` | `<package>_<version>_<arch>.deb` |
 | `rpm/{stable,testing}/` | `repodata/` with a signed `repomd.xml.asc`, and `<package>/<package>-<version>.<arch>.rpm`, each signed |
@@ -60,8 +63,8 @@ Both start from the tree `gh-pages` holds, so every other app's packages stay.
 The `publish` job then prunes, regenerates both channels' apt and yum indexes,
 signs them and force-pushes the tree to `gh-pages` as a single orphan commit,
 so the branch carries no history. The `install` jobs wait until Pages serves
-the new indexes, then run the channel's one-liner in Debian 13, Ubuntu 24.04
-and Fedora 44 containers on amd64 and arm64, install the published version,
+the new indexes, then run the channel's README commands in Debian 13, Ubuntu 24.04,
+Ubuntu 20.04 (apt 2.0) and Fedora 44 containers on amd64 and arm64, install the published version,
 verify it and remove it.
 
 An app whose repository the workflow cannot read (a private one) publishes

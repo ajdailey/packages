@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the README one-liner for $CHANNEL in a Debian, Ubuntu or Fedora
+# Runs the README commands for $CHANNEL in a Debian, Ubuntu or Fedora
 # container as root, checks that $PACKAGE installs at $VERSION, and removes
 # it. $URL is the Pages root (default https://ajdailey.github.io/packages).
 set -eu
@@ -11,8 +11,10 @@ file=ajdailey
 if command -v apt-get > /dev/null; then
   apt-get update -q > /dev/null
   DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends curl ca-certificates > /dev/null
-  # The one-liner, without sudo, with -y and the exact version.
-  curl -fsSLo /etc/apt/sources.list.d/ajdailey.sources "$url/$file.sources" &&
+  # The README commands, without sudo, with -y and the exact version.
+  mkdir -p /etc/apt/keyrings &&
+    curl -fsSLo /etc/apt/keyrings/ajdailey-packages.asc "$url/ajdailey-packages.asc" &&
+    curl -fsSLo /etc/apt/sources.list.d/ajdailey.sources "$url/$file.sources" &&
     apt update && DEBIAN_FRONTEND=noninteractive apt install -y "$PACKAGE=$VERSION" || exit 1
   apt-cache policy "$PACKAGE"
   dpkg-query -W -f '${Status} ${Version}\n' "$PACKAGE" | grep -qxF "install ok installed $VERSION"
