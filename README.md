@@ -109,7 +109,9 @@ or create a new one. Then replace `ajdailey-packages.asc` and the
 secret, update the fingerprint in `scripts/update-site.sh` and this README, run
 `scripts/repo-files.sh`, commit, and run the workflow once (`clear` on an empty
 channel is enough) to re-sign every index.
-An extended key keeps its fingerprint, so installed sources keep working once
-apt or dnf reads the new public key: apt from a re-downloaded `.sources` file,
-dnf after `sudo rpm --import https://ajdailey.github.io/packages/ajdailey-packages.asc`.
-A new key requires every user to download the repository file again.
+Users then fetch the new public key: apt with
+`sudo curl -fsSLo /etc/apt/keyrings/ajdailey-packages.asc https://ajdailey.github.io/packages/ajdailey-packages.asc`,
+dnf with `sudo rpm --import https://ajdailey.github.io/packages/ajdailey-packages.asc`.
+The `.sources` and `.repo` files name the key file and URL, so they stay as
+installed, for an extended key or a new one. An older `.sources` file with the
+key embedded in `Signed-By` is replaced by the current Installing commands.
