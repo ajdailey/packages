@@ -43,9 +43,8 @@ Removal: remove the package, then the files:
 | `deb/pool/<channel>/<package>/` | `<package>_<version>_<arch>.deb` |
 | `rpm/{stable,testing}/` | `repodata/` with a signed `repomd.xml.asc`, and `<package>/<package>-<version>.<arch>.rpm`, each signed |
 
-`scripts/repo-files.sh` writes the four repository files from
-`ajdailey-packages.asc`; the workflow fails when they differ from the
-committed copies.
+`scripts/repo-files.sh` writes the four repository files; the workflow fails
+when they differ from the committed copies.
 
 ## Publishing
 
@@ -63,9 +62,9 @@ Both start from the tree `gh-pages` holds, so every other app's packages stay.
 The `publish` job then prunes, regenerates both channels' apt and yum indexes,
 signs them and force-pushes the tree to `gh-pages` as a single orphan commit,
 so the branch carries no history. The `install` jobs wait until Pages serves
-the new indexes, then run the channel's README commands in Debian 13, Ubuntu 24.04,
-Ubuntu 20.04 (apt 2.0) and Fedora 44 containers on amd64 and arm64, install the published version,
-verify it and remove it.
+the new indexes, then run the channel's README commands in Debian 13, Ubuntu
+24.04, Ubuntu 20.04 (apt 2.0) and Fedora 44 containers on amd64 and arm64,
+install the published version, verify it and remove it.
 
 An app whose repository the workflow cannot read (a private one) publishes
 nothing and the run passes with a warning. All runs share one concurrency
