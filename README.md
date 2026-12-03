@@ -36,7 +36,7 @@ Removal: remove the package, then the files:
 
 | Path on Pages | Holds |
 |---|---|
-| `ajdailey.sources`, `ajdailey-testing.sources` | deb822 sources whose `Signed-By` names `/etc/apt/keyrings/ajdailey-packages.asc`; testing lists `Suites: stable testing` |
+| `ajdailey.sources`, `ajdailey-testing.sources` | deb822 sources with `Architectures-Remove: i386 armhf` and a `Signed-By` naming `/etc/apt/keyrings/ajdailey-packages.asc`; testing lists `Suites: stable testing` |
 | `ajdailey.repo`, `ajdailey-testing.repo` | dnf repositories with `gpgcheck=1` and `repo_gpgcheck=1`; testing adds `[ajdailey-testing]` |
 | `ajdailey-packages.asc` | The public signing key: the apt keyring file and the `gpgkey` of the `.repo` files |
 | `deb/dists/{stable,testing}/` | `Release`, `InRelease`, `Release.gpg`, and `main/binary-{amd64,arm64}/Packages` and `Packages.gz` |
@@ -112,5 +112,6 @@ Users then fetch the new public key: apt with
 `sudo curl -fsSLo /etc/apt/keyrings/ajdailey-packages.asc https://ajdailey.github.io/packages/ajdailey-packages.asc`,
 dnf with `sudo rpm --import https://ajdailey.github.io/packages/ajdailey-packages.asc`.
 The `.sources` and `.repo` files name the key file and URL, so they stay as
-installed, for an extended key or a new one. An older `.sources` file with the
-key embedded in `Signed-By` is replaced by the current Installing commands.
+installed, for an extended key or a new one. An older `.sources` file, with the
+key embedded in `Signed-By` or without `Architectures-Remove`, is replaced by the
+current Installing commands.
