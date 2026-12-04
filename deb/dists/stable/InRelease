@@ -1,0 +1,46 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Fri, 04 Dec 2026 17:02:04 +0000
+Label: ajdailey
+Origin: ajdailey
+Suite: stable
+MD5Sum:
+ c44c97e65601601976293a6f2c962b6c             2380 main/binary-amd64/Packages
+ fdc1b301bfb3ecbd1460b0de1fd5a215             1227 main/binary-amd64/Packages.gz
+ 5ca986c33673ede66dc3ebfb1cd686c7             2380 main/binary-arm64/Packages
+ b31f41d4ab5a8c12611a0f71d93c6eed             1227 main/binary-arm64/Packages.gz
+SHA1:
+ d1880d4232b5db788084cfc14d6a454c887c2f1f             2380 main/binary-amd64/Packages
+ e2fbb58a4cb57c7afab294039144cf740306baf7             1227 main/binary-amd64/Packages.gz
+ 59d447d31741f31c1e9cc1d33f109e4cd6dcfb1d             2380 main/binary-arm64/Packages
+ 7e241c735f3a35e1aa21e4ae6f6d5fa1bb9d097d             1227 main/binary-arm64/Packages.gz
+SHA256:
+ c1a83eee5190e44b84c4d9b8e2a1bf3b30e1baca2787d204c87559a9c51cfc8d             2380 main/binary-amd64/Packages
+ ba49abc9bad4885c97cc5d5ded6a3e2b8bf373103b784a6731fe96f7f43e5e38             1227 main/binary-amd64/Packages.gz
+ 5106fe8009770f65a790ba5588c6619367e643b8108234056bce34574637ed69             2380 main/binary-arm64/Packages
+ 00cc197ebd3c431ef48605f82923bb5941f40d476bf7bb75be494179762e0788             1227 main/binary-arm64/Packages.gz
+SHA512:
+ aa9b4c3024e0aa70d9ae1692e89cef65a8a3d0978774e38a8148a98432c6825c49d9ba1bc02adeea12b0b3927d2480ea358b901ddb87058a2f35663228683633             2380 main/binary-amd64/Packages
+ 5ff047d0d8680030ba5aa0467dd3362babc3d013c6167064a1698d7ac28dcba5210f4b6ed0179e11173882a81cc7546d712a4f58f519b86ad7af1f546fcd6143             1227 main/binary-amd64/Packages.gz
+ 0a894c5489fa310af46401e90d69fa1614be39535c55c6891f730cfeb860cb0ab33f179ee40f593ef60ea2dc5b311407466ce22048c43bdbd8c279dbd8e99f13             2380 main/binary-arm64/Packages
+ 98f131e6023e0febcca6b17c1c336baaf7875e669b91332940b7a69bc31fb8af3679169ac79972d5d4d5bede46f59a367ccd0313e6937fd74fdb32ef3922e5f2             1227 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEzf4eH6TRY2I8P96u+e8Bknhod9kFAmsS8gwACgkQ+e8Bknho
+d9lM9A//dKBVrmgt96cXX25gDG2gv/5YX5diNqHWEpwBWml1psx1T0ReYci9D9o8
+qrfZiA9Au4nXJqKN9qauDzTSxpb9TfI5+7amxmOLItFq4Jd99v0Vo8XBZXke+7Vh
+EYWyL+YMtxIV4UArAQqm7NHzn7Ncdp+KlUiyP/RN9En+YALLCkJ8pD7wwjAlzEjk
+ag53B1Gv7B2gwR6HQJFu8SGIrJ0WVHVgCZiwmVs2tuOoDJHyNacEVKGc25dFXNRl
++wfau7vD++4KpScq1rAVvXVwvFBid4jfInxMDsBkO8gQ6AwaNa7Pfgnf61wESNpi
+bqu2PMRd39ty4lIZ5QC0JY1ptdPuxJldwavDQ70eUGI1XKuQAkLlttD9W6yAYgsv
+ceahowgTWzeLGZ2oTRunwarjyjSV3OYyM0ukiIY0ElCdVwM12jxifNTa4kqumVdS
+wDlhGZLLY8D02v+T280F92tpLcGM8DGHDo7LOI8tyuPANpt/o9ma2S9F8q1GuPgI
+hp8OKf2tIbxVlaEZrey+/hwnIct0CC2TtnigDoBVPqBoq0ogfBpRe0IwudS7LTtO
++8mip+6K3j6fFjbtoWAJBfq+BL2UHQU+2gDEdk2PyczETrDerjtQ1RnROVAlYsKb
+szEzL5pqOb6Vuip+pWwuYNy0eELvqsmPzeYGaaKbs/fzypGkwwE=
+=zl6y
+-----END PGP SIGNATURE-----

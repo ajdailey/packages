@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://ajdailey.github.io/packages/deb
+Suites: stable testing
+Components: main
+Architectures-Remove: i386 armhf
+Signed-By: /etc/apt/keyrings/ajdailey-packages.asc
