@@ -1,0 +1,27 @@
+Architectures: amd64 arm64
+Codename: testing
+Components: main
+Date: Fri, 18 Dec 2026 17:26:27 +0000
+Label: ajdailey
+Origin: ajdailey
+Suite: testing
+MD5Sum:
+ 7f397f6ba6d868c1ec975d31c3e7e030             3794 main/binary-amd64/Packages
+ e6180ec6eae40ea2f78336670bc8417e             1848 main/binary-amd64/Packages.gz
+ 5f95d31e172eb52d97b6d74317a19d59             3794 main/binary-arm64/Packages
+ 6710f89cdfda5cfc1d13f912fb76d8ce             1852 main/binary-arm64/Packages.gz
+SHA1:
+ 4264af64681eff4523227bf03336b3129c9806a8             3794 main/binary-amd64/Packages
+ 28fe7040b1c07e62b92a340c58adb85bad0c7ef6             1848 main/binary-amd64/Packages.gz
+ 263c8553f97ce0a85fcfa7ddf7d61dfd7f1ab2f5             3794 main/binary-arm64/Packages
+ c299d3b807d51b0d3adb2ef5ff4ca04177089d86             1852 main/binary-arm64/Packages.gz
+SHA256:
+ b8664381df73bd5517a6a590c757500c9c0cfc066fb93906ae953b84f8c73cbe             3794 main/binary-amd64/Packages
+ e9671fd5db2b83e3236976eb5bcbe2d1417bff165e1f5d1b6a91e5f338be57e3             1848 main/binary-amd64/Packages.gz
+ a3533765a5d8f072f3216a9b808e7a8f985873a119f12b15bbd5d589641d90b5             3794 main/binary-arm64/Packages
+ 076ac511a303890a993f114086563f7b4c5ac62ff75f115bd1de09afe8c993ea             1852 main/binary-arm64/Packages.gz
+SHA512:
+ 36c50e684101c88c60085a3cfc5cbebea71268c7b5d9fad27848edbaa3f5a2ec94c50721d5cb647f4fb81c95144112dbb81a700fb833a9fc0c90ae43f5803af4             3794 main/binary-amd64/Packages
+ a0056ea0715bd0041af8e0a067644a45276251c6d229492a86c7ad471d37b1f0ed21b0ddcc581796fd23380779b578498bfa6ba1d652ac11107282574f3c7eba             1848 main/binary-amd64/Packages.gz
+ 9288f6f05b07a3d3bfef7f5265b45d5c658d95c722f25b95a186563db07023b7d15df4e633d17974b3d3e713b4a4789580a5386f15d63cd244da184c0d10ddf3             3794 main/binary-arm64/Packages
+ 7719c8b6992287eab5d3a39dc5817c30f2ee394c76210ce00197d848532f024cceb032edb5dfdadddd7a8fd9775522004065c3e007dfc25d77412cc8b7b59ba5             1852 main/binary-arm64/Packages.gz
