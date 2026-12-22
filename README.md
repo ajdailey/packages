@@ -7,7 +7,8 @@ the repository files.
 
 ## Installing
 
-Debian and Ubuntu, apt 2.0 or later (Ubuntu 20.04, Debian 11):
+Debian and Ubuntu, apt 2.0 or later (Ubuntu 20.04, Debian 11). QLogg and
+QCaret need glibc 2.34 (Ubuntu 22.04, Debian 12 or later):
 
 ```sh
 sudo mkdir -p /etc/apt/keyrings
@@ -64,7 +65,8 @@ signs them and force-pushes the tree to `gh-pages` as a single orphan commit,
 so the branch carries no history. The `install` jobs wait until Pages serves
 the new indexes, then run the channel's README commands in Debian 13, Ubuntu
 24.04, Ubuntu 20.04 (apt 2.0) and Fedora 44 containers on amd64 and arm64,
-install the published version, verify it and remove it.
+install the published version, verify it and remove it. The Ubuntu 20.04 job
+skips QLogg and QCaret, which need glibc 2.34.
 
 An app whose repository the workflow cannot read (a private one) publishes
 nothing and the run passes with a warning. All runs share one concurrency

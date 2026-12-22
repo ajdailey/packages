@@ -114,7 +114,8 @@ jobs:
             image: ubuntu@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
           - distro: fedora
             image: fedora@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e
-          # apt 2.0, the oldest apt the commands support.
+          # apt 2.0, the oldest apt the commands support. QLogg and QCaret
+          # need glibc 2.34, so their runs skip it.
           - distro: ubuntu-20.04
             image: ubuntu@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214
     env:
@@ -123,11 +124,18 @@ jobs:
       IN_RELEASE: ${{ needs.publish.outputs.in_release }}
       REPOMD: ${{ needs.publish.outputs.repomd }}
       IMAGE: ${{ matrix.image }}
+      SKIP: ${{ matrix.distro == 'ubuntu-20.04' && (needs.publish.outputs.package == 'qlogg' || needs.publish.outputs.package == 'qcaret') }}
     steps:
+      - name: Skip
+        if: env.SKIP == 'true'
+        run: echo "::notice::$PACKAGE needs glibc 2.34, which Ubuntu 20.04 lacks; no install check here"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.SKIP != 'true'
         with:
           persist-credentials: false
       - name: Wait for Pages
+        if: env.SKIP != 'true'
         run: scripts/wait-pages.sh
       - name: Install and remove
+        if: env.SKIP != 'true'
         run: docker run --rm -v "$PWD/scripts:/s:ro" -e CHANNEL -e PACKAGE -e VERSION "$IMAGE" sh /s/check-install.sh
